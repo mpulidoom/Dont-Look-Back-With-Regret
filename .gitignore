@@ -1,0 +1,15 @@
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Partidas guardadas
+partida.json
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos temporales del editor
+.vscode/
