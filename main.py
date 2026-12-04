@@ -3,7 +3,7 @@ from rich.console import Console
 from guardado import guardar_partida, cargar_partida
 from memoria import registrar_evento, crear_registro
 from eventos import generar_evento
-from pasillo import explorar_pasillo
+from pasillo import explorar_pasillo, continuar_desde_laberinto
 from rich.panel import Panel
 from rich.prompt import Prompt
 from arte import (
@@ -423,6 +423,24 @@ def main():
 
                     input("\nPresiona ENTER para continuar...")
                     explorar_pasillo(historial)
+
+                elif capitulo == "laberinto":
+                    historial = datos.get("historial", [])
+
+                    console.print(
+                        Panel(
+                            "Recuerdas haber entrado "
+                            "en un corredor imposible.\n\n"
+                            "Las puertas parecen repetirse.\n\n"
+                            "El laberinto sigue esperandote.",
+                            title="REGRESO AL LABERINTO",
+                            border_style="red"
+                        )
+                    )
+
+                    input("\nPresiona ENTER para continuar...")
+
+                    continuar_desde_laberinto(historial)
 
                 else:
                     console.print(

@@ -36,3 +36,23 @@ def guardar_capitulo(datos, capitulo):
     datos["capitulo"] = capitulo
 
     return datos
+
+def registrar_capitulo_actual(capitulo, historial):
+    """Guarda la ubicacion sin perder el progreso."""
+
+    from guardado import cargar_partida, guardar_partida
+
+    datos = cargar_partida()
+
+    if datos is None:
+        datos = {
+            "nota_leida": False,
+            "llave_recogida": False,
+            "historial": []
+        }
+
+    guardar_capitulo(datos, capitulo)
+
+    datos["historial"] = historial.copy()
+
+    guardar_partida(datos)

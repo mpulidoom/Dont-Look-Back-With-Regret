@@ -1,0 +1,81 @@
+from finales import mostrar_final
+from conversacion import conversar_con_annie
+from archivo_annie import explorar_archivo
+from palabras import explorar_palabras
+from ausencia import explorar_ausencia
+from recuerdo import explorar_recuerdo
+from rich.console import Console
+from rich.panel import Panel
+from rich.prompt import Prompt
+from laberinto import explorar_laberinto
+from memoria import registrar_evento
+from habitacion303 import explorar_habitacion_303
+from incendio import explorar_incendio
+
+console = Console()
+
+
+PASILLO_ASCII = r"""
+ __________________________________________
+|                                          |
+|     __________         __________       |
+|    |          |       |          |      |
+|    |   301    |       |   303    |      |
+|    |          |       |          |      |
+|    |      o   |       |      o   |      |
+|    |__________|       |__________|      |
+|                                          |
+|          .                    .          |
+|              .          .                |
+|                  ||                      |
+|                 _||_                     |
+|__________________________________________|
+"""
+
+
+
+def continuar_desde_laberinto(historial):
+    """Continua la historia desde el laberinto."""
+
+    completo_laberinto = explorar_laberinto(historial)
+
+    if completo_laberinto:
+        explorar_recuerdo(historial)
+        explorar_incendio(historial)
+        explorar_ausencia(historial)
+        explorar_palabras(historial)
+        explorar_archivo(historial)
+        conversar_con_annie(historial)
+        mostrar_final(historial)
+
+    else:
+
+        from capitulos import registrar_capitulo_actual
+
+        registrar_capitulo_actual("pasillo", historial)
+        explorar_pasillo(historial)
+
+
+
+        input("\nPresiona ENTER para continuar...")
+
+
+def continuar_desde_laberinto(historial):
+    """Recupera el laberinto y continua la historia."""
+
+    completo_laberinto = explorar_laberinto(historial)
+
+    if completo_laberinto:
+        explorar_recuerdo(historial)
+        explorar_incendio(historial)
+        explorar_ausencia(historial)
+        explorar_palabras(historial)
+        explorar_archivo(historial)
+        conversar_con_annie(historial)
+        mostrar_final(historial)
+
+    else:
+        from capitulos import registrar_capitulo_actual
+
+        registrar_capitulo_actual("pasillo", historial)
+        explorar_pasillo(historial)

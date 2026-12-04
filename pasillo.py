@@ -211,3 +211,23 @@ def explorar_pasillo(historial):
 
 
         input("\nPresiona ENTER para continuar...")
+
+def continuar_desde_laberinto(historial):
+    """Continua la historia desde el laberinto."""
+
+    completo_laberinto = explorar_laberinto(historial)
+
+    if completo_laberinto:
+        explorar_recuerdo(historial)
+        explorar_incendio(historial)
+        explorar_ausencia(historial)
+        explorar_palabras(historial)
+        explorar_archivo(historial)
+        conversar_con_annie(historial)
+        mostrar_final(historial)
+
+    else:
+        from capitulos import registrar_capitulo_actual
+
+        registrar_capitulo_actual("pasillo", historial)
+        explorar_pasillo(historial)

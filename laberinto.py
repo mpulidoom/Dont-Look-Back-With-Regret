@@ -4,7 +4,7 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 
 from memoria import registrar_evento
-
+from capitulos import registrar_capitulo_actual
 console = Console()
 
 RECUERDOS = [
@@ -78,7 +78,7 @@ def recorrer_laberinto(historial, nivel=0):
     )
 
     if opcion == "1":
-        # La funcion se llama a si misma.
+
         llego_al_final = recorrer_laberinto(
             historial, nivel + 1
         )
@@ -86,11 +86,11 @@ def recorrer_laberinto(historial, nivel=0):
         if llego_al_final:
             return True
 
-        # Si el jugador retrocede, vuelve
-        # al nivel anterior.
+
         return recorrer_laberinto(historial, nivel)
 
     return False
+
 
 
 def explorar_laberinto(historial):
@@ -99,6 +99,12 @@ def explorar_laberinto(historial):
     registrar_evento(
         historial, "ENTRO_LABERINTO"
     )
+
+    registrar_capitulo_actual(
+        "laberinto",
+        historial
+    )
+
 
     llego_al_final = recorrer_laberinto(historial)
 
