@@ -4,14 +4,20 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 
 from memoria import registrar_evento
-
+from capitulos import registrar_capitulo_actual
 console = Console()
 
 
 def mostrar_final(historial):
     """Presenta la decision final del protagonista."""
 
+    registrar_capitulo_actual(
+        "finales",
+        historial
+    )
+
     console.clear()
+
 
     console.print(
         Panel(
@@ -46,6 +52,15 @@ def final_arrepentimiento(historial):
     registrar_evento(
         historial, "FINAL_ARREPENTIMIENTO"
     )
+
+    from guardado import cargar_partida, guardar_partida
+
+    datos = cargar_partida() or {}
+    datos["capitulo"] = "finales"
+    datos["partida_terminada"] = True
+    datos["final_obtenido"] = "arrepentimiento"
+
+    guardar_partida(datos)
 
     console.clear()
 
@@ -95,6 +110,15 @@ def final_aceptacion(historial):
     registrar_evento(
         historial, "FINAL_ACEPTACION"
     )
+
+    from guardado import cargar_partida, guardar_partida
+
+    datos = cargar_partida() or {}
+    datos["capitulo"] = "finales"
+    datos["partida_terminada"] = True
+    datos["final_obtenido"] = "aceptacion"
+
+    guardar_partida(datos)
 
     console.clear()
 

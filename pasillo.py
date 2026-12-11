@@ -284,3 +284,10 @@ def continuar_desde_archivo(historial):
     explorar_archivo(historial)
     conversar_con_annie(historial)
     mostrar_final(historial)
+
+
+def continuar_desde_conversacion(historial):
+    """Continua la historia desde el encuentro final con Annie."""
+
+    conversar_con_annie(historial)
+    mostrar_final(historial)

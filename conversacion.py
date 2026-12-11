@@ -6,7 +6,7 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 
 from memoria import registrar_evento
-
+from capitulos import registrar_capitulo_actual
 console = Console()
 
 
@@ -136,6 +136,12 @@ def conversar_con_annie(historial):
     """Ultima conversacion antes de la decision final."""
 
     registrar_evento(historial, "ENCONTRO_ANNIE_FINAL")
+    
+    registrar_capitulo_actual(
+        "conversacion",
+        historial
+    )
+
 
     console.clear()
 
