@@ -4,7 +4,7 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 
 from memoria import registrar_evento
-
+from capitulos import registrar_capitulo_actual
 console = Console()
 
 ARCHIVO_ASCII = r"""
@@ -31,6 +31,10 @@ def explorar_archivo(historial):
 
     registrar_evento(historial, "ENTRO_ARCHIVO_ANNIE")
 
+    registrar_capitulo_actual(
+        "archivo_annie",
+        historial
+    )
     recuerdos = [
         (
             "Una tarde cualquiera",

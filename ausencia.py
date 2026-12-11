@@ -4,7 +4,7 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 
 from memoria import registrar_evento
-
+from capitulos import registrar_capitulo_actual
 console = Console()
 
 
@@ -34,6 +34,10 @@ def explorar_ausencia(historial):
 
     registrar_evento(historial, "ENTRO_AUSENCIA")
 
+    registrar_capitulo_actual(
+        "ausencia",
+        historial
+    )
     # Recuperamos las pistas ya descubiertas.
     examino_pasos = "BUSCO_PASOS" in historial
     examino_pared = "LEY0_PARED_AUSENCIA" in historial

@@ -3,7 +3,17 @@ from rich.console import Console
 from guardado import guardar_partida, cargar_partida
 from memoria import registrar_evento, crear_registro
 from eventos import generar_evento
-from pasillo import explorar_pasillo, continuar_desde_laberinto
+
+from pasillo import (
+    explorar_pasillo,
+    continuar_desde_laberinto,
+    continuar_desde_recuerdo,
+    continuar_desde_incendio,
+    continuar_desde_ausencia,
+    continuar_desde_palabras,
+    continuar_desde_archivo
+)
+
 from rich.panel import Panel
 from rich.prompt import Prompt
 from arte import (
@@ -441,6 +451,101 @@ def main():
                     input("\nPresiona ENTER para continuar...")
 
                     continuar_desde_laberinto(historial)
+
+                elif capitulo == "recuerdo":
+                    historial = datos.get("historial", [])
+
+                    console.print(
+                        Panel(
+                            "La oscuridad del laberinto "
+                            "ha desaparecido.\n\n"
+                            "Frente a ti hay una mesa.\n"
+                            "Sobre ella descansan dos tazas.\n\n"
+                            "Una todavia conserva el calor.",
+                            title="UN RECUERDO RECUPERADO",
+                            border_style="yellow"
+                        )
+                    )
+
+                    input("\nPresiona ENTER para continuar...")
+
+                    continuar_desde_recuerdo(historial)
+
+                elif capitulo == "incendio":
+                    historial = datos.get("historial", [])
+
+                    console.print(
+                        Panel(
+                            "El aire vuelve a oler a humo.\n\n"
+                            "Las paredes parecen quemadas, "
+                            "pero no encuentras ninguna llama.\n\n"
+                            "Una puerta permanece frente a ti.",
+                            title="REGRESO AL INCENDIO",
+                            border_style="red"
+                        )
+                    )
+
+                    input("\nPresiona ENTER para continuar...")
+
+                    continuar_desde_incendio(historial)
+
+                elif capitulo == "ausencia":
+                    historial = datos.get("historial", [])
+
+                    console.print(
+                        Panel(
+                            "El edificio esta completamente silencioso.\n\n"
+                            "Antes temias encontrar a aquella figura.\n"
+                            "Ahora recorres los pasillos buscandola.\n\n"
+                            "Pero nadie responde.",
+                            title="REGRESO A LA AUSENCIA",
+                            border_style="red"
+                        )
+                    )
+
+                    input("\nPresiona ENTER para continuar...")
+
+                    continuar_desde_ausencia(historial)
+
+                elif capitulo == "palabras":
+                    historial = datos.get("historial", [])
+
+                    console.print(
+                        Panel(
+                            "Una sala silenciosa vuelve a aparecer.\n\n"
+                            "Sobre una mesa descansa una grabadora.\n"
+                            "Hay palabras que nunca conseguiste decir.\n\n"
+                            "Quizas todavia puedas escucharlas.",
+                            title="REGRESO A LAS PALABRAS",
+                            border_style="yellow"
+                        )
+                    )
+
+                    input("\nPresiona ENTER para continuar...")
+
+                    continuar_desde_palabras(historial)
+                    
+                
+                elif capitulo == "archivo_annie":
+                    historial = datos.get("historial", [])
+
+                    console.print(
+                        Panel(
+                            "Regresas a una habitacion "
+                            "llena de recuerdos incompletos.\n\n"
+                            "Tres expedientes permanecen "
+                            "frente a ti.\n\n"
+                            "Hay algo que todavia "
+                            "necesitas comprender.",
+                            title="REGRESO AL ARCHIVO DE ANNIE",
+                            border_style="red"
+                        )
+                    )
+
+                    input("\nPresiona ENTER para continuar...")
+
+                    continuar_desde_archivo(historial)
+
 
                 else:
                     console.print(

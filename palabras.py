@@ -4,7 +4,7 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 
 from memoria import registrar_evento
-
+from capitulos import registrar_capitulo_actual
 console = Console()
 
 SALA = r"""
@@ -32,6 +32,11 @@ def explorar_palabras(historial):
 
     registrar_evento(historial, "ENTRO_SALA_PALABRAS")
 
+    registrar_capitulo_actual(
+        "palabras",
+        historial
+    )
+    
     reloj_visto = "EXAMINO_RELOJ" in historial
     abrigo_visto = "EXAMINO_ABRIGO" in historial
 

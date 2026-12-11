@@ -4,7 +4,7 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 
 from memoria import registrar_evento
-
+from capitulos import registrar_capitulo_actual
 console = Console()
 
 ESCENARIO = r"""
@@ -27,10 +27,16 @@ ESCENARIO = r"""
 """
 
 
+
 def explorar_recuerdo(historial):
     """Primera escena de los recuerdos felices."""
 
     registrar_evento(historial, "ENTRO_RECUERDO")
+
+    registrar_capitulo_actual(
+        "recuerdo",
+        historial
+    )
 
     while True:
         console.clear()

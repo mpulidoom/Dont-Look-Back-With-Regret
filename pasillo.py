@@ -231,3 +231,56 @@ def continuar_desde_laberinto(historial):
 
         registrar_capitulo_actual("pasillo", historial)
         explorar_pasillo(historial)
+
+
+
+def continuar_desde_recuerdo(historial):
+    """Continua la historia desde el recuerdo de las dos tazas."""
+
+    explorar_recuerdo(historial)
+    explorar_incendio(historial)
+    explorar_ausencia(historial)
+    explorar_palabras(historial)
+    explorar_archivo(historial)
+    conversar_con_annie(historial)
+    mostrar_final(historial)
+
+
+
+def continuar_desde_incendio(historial):
+    """Continua la historia desde el capitulo del incendio."""
+
+    explorar_incendio(historial)
+    explorar_ausencia(historial)
+    explorar_palabras(historial)
+    explorar_archivo(historial)
+    conversar_con_annie(historial)
+    mostrar_final(historial)
+
+
+def continuar_desde_ausencia(historial):
+    """Continua la historia desde el capitulo de la ausencia."""
+
+    explorar_ausencia(historial)
+    explorar_palabras(historial)
+    explorar_archivo(historial)
+    conversar_con_annie(historial)
+    mostrar_final(historial)
+
+
+
+def continuar_desde_palabras(historial):
+    """Continua la historia desde la sala de las palabras."""
+
+    explorar_palabras(historial)
+    explorar_archivo(historial)
+    conversar_con_annie(historial)
+    mostrar_final(historial)
+
+
+def continuar_desde_archivo(historial):
+    """Continua la historia desde el Archivo de Annie."""
+
+    explorar_archivo(historial)
+    conversar_con_annie(historial)
+    mostrar_final(historial)

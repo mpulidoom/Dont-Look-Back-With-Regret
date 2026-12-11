@@ -4,7 +4,7 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 
 from memoria import registrar_evento
-
+from capitulos import registrar_capitulo_actual
 console = Console()
 
 ESCENARIO_INCENDIO = r"""
@@ -30,10 +30,14 @@ def explorar_incendio(historial):
 
     registrar_evento(historial, "ENTRO_INCENDIO")
 
+    registrar_capitulo_actual(
+        "incendio",
+        historial
+    )
+
     taza_examinada = "EXAMINO_TAZA_CENIZAS" in historial
     pared_examinada = "EXAMINO_PARED_QUEMADA" in historial
     puerta_examinada = "EXAMINO_PUERTA_INCENDIO" in historial
-
     while True:
         console.clear()
 
