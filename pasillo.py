@@ -8,6 +8,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
 from laberinto import explorar_laberinto
+from apariciones import mostrar_aparicion
 from memoria import registrar_evento
 from habitacion303 import explorar_habitacion_303
 from incendio import explorar_incendio
@@ -207,6 +208,14 @@ def explorar_pasillo(historial):
                 return
 
 
+
+        # Annie puede manifestarse durante la exploracion.
+        if opcion in ["1", "2", "3"]:
+            mostrar_aparicion(
+                historial,
+                "pasillo",
+                probabilidad=0.25
+            )
 
 
 
