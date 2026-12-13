@@ -67,6 +67,33 @@ def mostrar_aparicion(historial, capitulo, probabilidad=0.25):
         return False
 
     dibujo, titulo = resultado
+    
+    
+    mensajes = {
+        "ALGUIEN TE OBSERVA": (
+            "La figura permanece inmovil.\n\n"
+            "Das un paso hacia ella.\n"
+            "La distancia no disminuye.\n\n"
+            "[red]Pero ahora esta detras de ti.[/red]"
+        ),
+
+        "ALGO ESTA MAL": (
+            "Su cabeza se inclina lentamente.\n\n"
+            "Sus brazos parecen demasiado largos.\n"
+            "Su cuerpo se mueve sin producir sonido.\n\n"
+            "[red]No recuerdas que Annie se moviera asi.[/red]"
+        ),
+
+        "UN RECUERDO INCOMPLETO": (
+            "La figura comienza a desaparecer.\n\n"
+            "Primero sus manos.\n"
+            "Despues sus piernas.\n\n"
+            "Intentas recordar su rostro.\n\n"
+            "[red]No hay nada que recordar.[/red]"
+        )
+    }
+
+
 
     console.print(
         Panel(
@@ -76,6 +103,13 @@ def mostrar_aparicion(historial, capitulo, probabilidad=0.25):
         )
     )
 
+    console.print(
+        Panel(
+            mensajes.get(titulo, "La figura permanece en silencio."),
+            border_style="bright_black"
+        )
+    )
+    
     console.print(
         "\n[dim]Intentas distinguir su rostro.[/dim]"
     )
