@@ -7,7 +7,8 @@ from rich.panel import Panel
 from arte import (
     ANNIE_INMOVIL,
     ANNIE_DEFORMADA,
-    ANNIE_FRAGMENTADA
+    ANNIE_FRAGMENTADA,
+    ANNIE_CERCA
 )
 
 console = Console()
@@ -58,10 +59,16 @@ def mostrar_aparicion(historial, capitulo, probabilidad=0.25):
     if capitulo == "ausencia":
         return False
 
+    
     if random.random() >= probabilidad:
         return False
 
+    # Aparicion especial: poco frecuente.
+    if random.random() < 0.10:
+        return aparicion_cercana()
+
     resultado = elegir_manifestacion(historial, capitulo)
+
 
     if resultado is None:
         return False
@@ -116,6 +123,50 @@ def mostrar_aparicion(historial, capitulo, probabilidad=0.25):
 
     console.print(
         "[red]Pero no puedes recordar como era.[/red]"
+    )
+
+    input("\nPresiona ENTER para continuar...")
+    return True
+
+
+def aparicion_cercana():
+    """Muestra una aparicion especial de Annie."""
+
+    console.clear()
+
+    console.print(
+        Panel(
+            "Escuchas algo detras de ti.\n\n"
+            "Te das la vuelta.\n\n"
+            "[red]No hay nadie.[/red]",
+            title="03:04",
+            border_style="bright_black"
+        )
+    )
+
+    input("\nPresiona ENTER para continuar...")
+
+    console.clear()
+
+    console.print(
+        Panel(
+            ANNIE_CERCA,
+            title="NO ESTABAS SOLO",
+            border_style="red"
+        )
+    )
+
+    console.print(
+        Panel(
+            "Esta demasiado cerca.\n\n"
+            "No recuerdas haberla visto acercarse.\n\n"
+            "Su cabello cubre completamente "
+            "lo que deberia ser su rostro.\n\n"
+            "[bold red]Entonces comprendes que "
+            "no esta mirandote a los ojos.[/bold red]\n\n"
+            "Esta mirando algo detras de ti.",
+            border_style="red"
+        )
     )
 
     input("\nPresiona ENTER para continuar...")
