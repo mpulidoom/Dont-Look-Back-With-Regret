@@ -29,6 +29,8 @@ console = Console()
 def mostrar_menu():
     console.clear()
 
+    """Presenta el menu principal y sus opciones al jugador."""
+  
     titulo = """
     DON'T LOOK BACK
        WITH REGRET
@@ -101,6 +103,8 @@ def mostrar_recuerdo_anterior():
 
 def iniciar_partida(datos_guardados=None):
 
+    """Inicia o recupera una partida y administra la habitacion 304."""
+  
     
     if datos_guardados is None:
 
@@ -364,11 +368,15 @@ def mostrar_instrucciones():
 
     input("\nPresiona ENTER para regresar...")
 
+    """Explica los controles y las mecanicas basicas del videojuego."""
+  
 
 
 def encuentro_annie():
     console.clear()
 
+    """Presenta el encuentro narrativo con Annie."""
+  
 
     console.print("\n[bold red]AL FINAL DEL PASILLO[/bold red]\n")
     mostrar_imagen("annie", ancho=70, alto=35)
@@ -413,6 +421,8 @@ def encuentro_annie():
 
 def main():
 
+    """Controla el menu principal y el flujo general del videojuego."""
+  
     while True:
 
         datos_reinicio = cargar_partida()

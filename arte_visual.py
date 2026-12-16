@@ -30,7 +30,7 @@ def mostrar_imagen(clave, ancho=90, alto=35):
     if clave not in IMAGENES:
         console.print(f"[red]No existe la imagen: {clave}[/red]")
         return
-
+    """Muestra una imagen del juego en la terminal utilizando Chafa."""
     ruta = os.path.join(IMAGES_DIR, IMAGENES[clave])
 
     if not os.path.exists(ruta):
