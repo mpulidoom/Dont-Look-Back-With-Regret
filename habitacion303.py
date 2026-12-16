@@ -2,7 +2,7 @@
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
-
+from arte_visual import mostrar_imagen
 from memoria import registrar_evento, crear_registro
 
 console = Console()
@@ -41,12 +41,27 @@ def explorar_habitacion_303(historial):
         console.clear()
 
         console.print(
-            Panel(
-                HABITACION_303,
-                title="03:07 AM - HABITACION 303",
-                border_style="bright_black"
-            )
+            "\n[bold bright_black]03:07 AM - HABITACION 303[/bold bright_black]\n"
         )
+        
+        from pathlib import Path
+
+        ruta_imagen = (
+            Path(__file__).resolve().parent
+            / "imagenes"
+            / "HABITACION_303.png"
+        )
+
+        if ruta_imagen.is_file():
+            mostrar_imagen("habitacion_303", ancho=70, alto=35)
+        else:
+            console.print(
+                Panel(
+                    HABITACION_303,
+                    border_style="bright_black"
+                )
+            )
+
 
         console.print(
             "\nLa habitacion parece abandonada."

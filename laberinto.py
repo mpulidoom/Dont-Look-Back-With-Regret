@@ -2,7 +2,7 @@
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
-
+from arte_visual import mostrar_imagen
 from memoria import registrar_evento
 from capitulos import registrar_capitulo_actual
 
@@ -377,6 +377,24 @@ def explorar_laberinto(historial):
         "laberinto",
         historial
     )
+
+    console.clear()
+
+    console.print(
+        "\n[bold red]EL LABERINTO DE LOS RECUERDOS[/bold red]\n"
+    )
+
+    mostrar_imagen("laberinto", ancho=90, alto=35)
+
+    console.print(
+        "\n[dim]Las puertas se repiten a ambos lados.[/dim]"
+    )
+
+    console.print(
+        "[dim]No recuerdas haber recorrido este lugar.[/dim]"
+    )
+
+    input("\nPresiona ENTER para adentrarte...")
 
     llego_al_final = recorrer_laberinto(historial)
 

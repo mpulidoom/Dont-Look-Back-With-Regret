@@ -2,7 +2,7 @@
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
-
+from arte_visual import mostrar_imagen
 from memoria import registrar_evento
 from capitulos import registrar_capitulo_actual
 console = Console()
@@ -41,13 +41,17 @@ def explorar_recuerdo(historial):
     while True:
         console.clear()
 
+        
         console.print(
-            Panel(
-                ESCENARIO,
-                title="CUANDO TODAVIA ESTABAS AQUI",
-                border_style="yellow"
-            )
+            "\n[bold yellow]CUANDO TODAVIA ESTABAS AQUI[/bold yellow]\n"
         )
+
+        mostrar_imagen(
+            "recuerdo",
+            ancho=90,
+            alto=35
+        )
+
 
         console.print(
             "\nLa luz entra por la ventana."

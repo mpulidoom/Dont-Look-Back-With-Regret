@@ -2,7 +2,7 @@
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
-
+from arte_visual import mostrar_imagen
 from memoria import registrar_evento
 from capitulos import registrar_capitulo_actual
 console = Console()
@@ -42,6 +42,16 @@ def explorar_palabras(historial):
 
     while True:
         console.clear()
+
+        console.print(
+            "\n[bold cyan]LAS PALABRAS QUE NUNCA DIJISTE[/bold cyan]\n"
+        )
+
+        mostrar_imagen("palabras", ancho=90, alto=35)
+
+        console.print(
+            "\n[dim]Hay palabras que nunca llegaron a pronunciarse.[/dim]"
+        )
 
         console.print(
             Panel(

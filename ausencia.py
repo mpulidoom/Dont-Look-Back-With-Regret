@@ -2,7 +2,7 @@
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
-
+from arte_visual import mostrar_imagen
 from memoria import registrar_evento
 from capitulos import registrar_capitulo_actual
 console = Console()
@@ -45,6 +45,19 @@ def explorar_ausencia(historial):
 
     while True:
         console.clear()
+
+        console.print(
+            "\n[bold bright_black]LA AUSENCIA[/bold bright_black]\n"
+        )
+
+        mostrar_imagen("ausencia", ancho=90, alto=35)
+
+        console.print(
+            "\n[dim]El silencio parece ocupar toda la habitacion.[/dim]"
+        )
+        console.print(
+            "[dim]Por primera vez, deseas encontrarla.[/dim]"
+        )
 
         console.print(
             Panel(

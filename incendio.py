@@ -2,7 +2,7 @@
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
-
+from arte_visual import mostrar_imagen
 from memoria import registrar_evento
 from capitulos import registrar_capitulo_actual
 console = Console()
@@ -42,19 +42,41 @@ def explorar_incendio(historial):
         console.clear()
 
         console.print(
-            Panel(
-                ESCENARIO_INCENDIO,
-                title="CAPITULO IV - LO QUE CONSUMIO EL FUEGO",
-                border_style="red"
-            )
+            "\n[bold red]EL INCENDIO[/bold red]\n"
         )
 
+        mostrar_imagen("incendio", ancho=90, alto=35)
+
+        
+        console.print(
+            "\n[dim]Las llamas se extienden por las paredes.[/dim]"
+        )
+        console.print(
+            "[dim]Pero no sientes calor. No escuchas el fuego.[/dim]"
+        )
+        console.print(
+            "[red]No sabes si estas recordando algo "
+            "o presenciando una mentira.[/red]"
+        )
+
+
+        console.print(
+            "\n[bold red]CAPITULO IV - LO QUE CONSUMIO EL FUEGO[/bold red]\n"
+        )
+
+        
         console.print(
             "\nEl aire huele a humo."
         )
         console.print(
-            "[dim]No ves ninguna llama.[/dim]"
+            "[dim]Parpadeas. Por un instante, "
+            "las llamas desaparecen.[/dim]"
         )
+        console.print(
+            "[dim]Cuando vuelves a mirar, "
+            "las paredes siguen ardiendo.[/dim]"
+        )
+
 
         console.print("\n[1] Examinar la taza")
         console.print("[2] Inspeccionar la pared")

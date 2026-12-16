@@ -12,7 +12,7 @@ from apariciones import mostrar_aparicion
 from memoria import registrar_evento
 from habitacion303 import explorar_habitacion_303
 from incendio import explorar_incendio
-
+from arte_visual import mostrar_imagen
 console = Console()
 
 
@@ -43,13 +43,17 @@ def explorar_pasillo(historial):
     while True:
         console.clear()
 
+        
         console.print(
-            Panel(
-                PASILLO_ASCII,
-                title="PASILLO DEL TERCER PISO",
-                border_style="bright_black"
-            )
+            "\n[bold bright_black]PASILLO DEL TERCER PISO[/bold bright_black]\n"
         )
+
+        mostrar_imagen(
+            "pasillo",
+            ancho=90,
+            alto=35
+        )
+
 
         console.print(
             "\n[dim]El aire huele a madera humeda.[/dim]"

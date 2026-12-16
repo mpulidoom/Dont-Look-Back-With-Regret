@@ -2,7 +2,7 @@
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
-
+from arte_visual import mostrar_imagen
 from memoria import registrar_evento
 from capitulos import registrar_capitulo_actual
 console = Console()
@@ -72,6 +72,16 @@ def explorar_archivo(historial):
 
     while True:
         console.clear()
+
+        console.print(
+            "\n[bold red]EL ARCHIVO DE ANNIE[/bold red]\n"
+        )
+
+        mostrar_imagen("archivo_annie", ancho=90, alto=35)
+
+        console.print(
+            "\n[dim]Los documentos parecen contradecir tus recuerdos.[/dim]"
+        )
 
         encontrados = sum(
             evento in historial for evento in eventos

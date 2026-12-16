@@ -3,7 +3,7 @@ import random
 
 from rich.console import Console
 from rich.panel import Panel
-
+from arte_visual import mostrar_imagen
 from arte import (
     ANNIE_INMOVIL,
     ANNIE_DEFORMADA,
@@ -102,13 +102,21 @@ def mostrar_aparicion(historial, capitulo, probabilidad=0.25):
 
 
 
-    console.print(
-        Panel(
-            dibujo,
-            title=titulo,
-            border_style="red"
-        )
+
+    imagenes_annie = {
+        "ALGUIEN TE OBSERVA": "annie_inmovil",
+        "ALGO ESTA MAL": "annie_deformada",
+        "UN RECUERDO INCOMPLETO": "annie_fragmentada"
+    }
+
+    console.print(f"\n[bold red]{titulo}[/bold red]\n")
+
+    mostrar_imagen(
+        imagenes_annie[titulo],
+        ancho=70,
+        alto=35
     )
+
 
     console.print(
         Panel(
@@ -148,13 +156,8 @@ def aparicion_cercana():
 
     console.clear()
 
-    console.print(
-        Panel(
-            ANNIE_CERCA,
-            title="NO ESTABAS SOLO",
-            border_style="red"
-        )
-    )
+    console.print("\n[bold red]NO ESTABAS SOLO[/bold red]\n")
+    mostrar_imagen("annie_cerca", ancho=70, alto=35)
 
     console.print(
         Panel(

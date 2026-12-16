@@ -3,7 +3,7 @@ from rich.console import Console
 from guardado import guardar_partida, cargar_partida
 from memoria import registrar_evento, crear_registro
 from eventos import generar_evento
-
+from arte_visual import mostrar_imagen
 from pasillo import (
     explorar_pasillo,
     continuar_desde_laberinto,
@@ -143,24 +143,48 @@ def iniciar_partida(datos_guardados=None):
         console.clear()
         
         
+       
+        console.print(
+            "[bold bright_black]03:04 AM — HABITACION 304[/bold bright_black]"
+        )
+
+        
         if estado_habitacion == 1:
-            dibujo = HABITACION_304
+            mostrar_imagen("habitacion_304")
 
         elif estado_habitacion == 2:
-            dibujo = HABITACION_304_V2
+            mostrar_imagen("habitacion_304_v2")
 
         else:
-            dibujo = HABITACION_304_V3
+            if "ANNIE_DESAPARECIO_304" not in historial:
+                mostrar_imagen("habitacion_304_v3")
+
+                console.print(
+                    "\n[red]Hay alguien sentado en la silla.[/red]"
+                )
+                console.print(
+                    "[dim]Su cabello oculta completamente su rostro.[/dim]"
+                )
+
+                input("\nPresiona ENTER para acercarte...")
+
+                registrar_evento(
+                    historial,
+                    "ANNIE_DESAPARECIO_304"
+                )
+
+                console.clear()
+
+                console.print(
+                    "\n[bold red]La silla esta vacia.[/bold red]"
+                )
+                console.print(
+                    "[dim]No viste que se levantara.[/dim]"
+                )
+
+            mostrar_imagen("habitacion_304_v2")
 
 
-
-        console.print(
-            Panel(
-                dibujo,
-                title="03:04 AM",
-                border_style="bright_black"
-            )
-        )
 
         console.print(
             "\nDespiertas en una habitacion desconocida."
@@ -228,8 +252,8 @@ def iniciar_partida(datos_guardados=None):
                 )
 
                 
-                
-                input("\nPresiona ENTER para abrir...")
+                input("\nPresiona ENTER para abrir la puerta...")
+
 
                 encuentro_annie()
 
@@ -346,13 +370,8 @@ def encuentro_annie():
     console.clear()
 
 
-    console.print(
-        Panel(
-    ANNIE,
-            title="AL FINAL DEL PASILLO",
-            border_style="red"
-        )
-    )
+    console.print("\n[bold red]AL FINAL DEL PASILLO[/bold red]\n")
+    mostrar_imagen("annie", ancho=70, alto=35)
 
     console.print(
         "\nUna mujer permanece inmovil frente a ti."
