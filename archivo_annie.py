@@ -88,11 +88,7 @@ def explorar_archivo(historial):
         )
 
         console.print(
-            Panel(
-                ARCHIVO_ASCII,
-                title="LO QUE NUNCA SUPISTE DECIR",
-                border_style="bright_black"
-            )
+            "\n[bold red]LO QUE NUNCA SUPISTE DECIR[/bold red]\n"
         )
 
         console.print(

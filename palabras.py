@@ -54,11 +54,7 @@ def explorar_palabras(historial):
         )
 
         console.print(
-            Panel(
-                SALA,
-                title="LAS PALABRAS QUE NO DIJISTE",
-                border_style="yellow"
-            )
+            "\n[bold yellow]LAS PALABRAS QUE NO DIJISTE[/bold yellow]\n"
         )
 
         console.print(

@@ -60,11 +60,7 @@ def explorar_ausencia(historial):
         )
 
         console.print(
-            Panel(
-                ESCENARIO_AUSENCIA,
-                title="CAPITULO V - LA AUSENCIA",
-                border_style="bright_black"
-            )
+            "\n[bold bright_black]CAPITULO V - LA AUSENCIA[/bold bright_black]\n"
         )
 
         console.print(

@@ -13,3 +13,6 @@ venv/
 
 # Archivos temporales del editor
 .vscode/
+
+partida_prueba_annie.json
+partida_respaldo.json
