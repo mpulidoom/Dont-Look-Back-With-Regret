@@ -410,11 +410,40 @@ def encuentro_annie():
 
 
 
+
 def main():
 
     while True:
 
+        datos_reinicio = cargar_partida()
+
+        if datos_reinicio is not None:
+            if datos_reinicio.get("reinicio_annie_pendiente", False):
+
+                datos_reinicio["reinicio_annie_pendiente"] = False
+                guardar_partida(datos_reinicio)
+
+                console.clear()
+
+                console.print(
+                    Panel(
+                        "Abres los ojos.\n\n"
+                        "El reloj vuelve a marcar las 03:04 AM.\n\n"
+                        "Estas otra vez en la habitacion 304.\n\n"
+                        "[red]Pero recuerdas que Annie "
+                        "se enfado contigo.[/red]",
+                        title="EL CICLO COMIENZA DE NUEVO",
+                        border_style="red"
+                    )
+                )
+
+                input("\nPresiona ENTER para despertar...")
+
+                iniciar_partida(datos_reinicio)
+                continue
+
         opcion = mostrar_menu()
+
 
         if opcion == "1":
             iniciar_partida()

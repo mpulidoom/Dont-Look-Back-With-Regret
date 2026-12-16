@@ -236,15 +236,14 @@ def continuar_desde_laberinto(historial):
         explorar_ausencia(historial)
         explorar_palabras(historial)
         explorar_archivo(historial)
-        conversar_con_annie(historial)
-        mostrar_final(historial)
 
-    else:
-        from capitulos import registrar_capitulo_actual
+    if not conversar_con_annie(historial):
+        return
 
-        registrar_capitulo_actual("pasillo", historial)
-        explorar_pasillo(historial)
+    from capitulos import registrar_capitulo_actual
 
+    registrar_capitulo_actual("pasillo", historial)
+    explorar_pasillo(historial)
 
 
 def continuar_desde_recuerdo(historial):
@@ -255,9 +254,11 @@ def continuar_desde_recuerdo(historial):
     explorar_ausencia(historial)
     explorar_palabras(historial)
     explorar_archivo(historial)
-    conversar_con_annie(historial)
-    mostrar_final(historial)
 
+    if not conversar_con_annie(historial):
+        return
+
+    mostrar_final(historial)
 
 
 def continuar_desde_incendio(historial):
@@ -267,7 +268,10 @@ def continuar_desde_incendio(historial):
     explorar_ausencia(historial)
     explorar_palabras(historial)
     explorar_archivo(historial)
-    conversar_con_annie(historial)
+
+    if not conversar_con_annie(historial):
+        return
+
     mostrar_final(historial)
 
 
@@ -277,9 +281,11 @@ def continuar_desde_ausencia(historial):
     explorar_ausencia(historial)
     explorar_palabras(historial)
     explorar_archivo(historial)
-    conversar_con_annie(historial)
-    mostrar_final(historial)
 
+    if not conversar_con_annie(historial):
+        return
+
+    mostrar_final(historial)
 
 
 def continuar_desde_palabras(historial):
@@ -287,7 +293,10 @@ def continuar_desde_palabras(historial):
 
     explorar_palabras(historial)
     explorar_archivo(historial)
-    conversar_con_annie(historial)
+
+    if not conversar_con_annie(historial):
+        return
+
     mostrar_final(historial)
 
 
@@ -295,12 +304,18 @@ def continuar_desde_archivo(historial):
     """Continua la historia desde el Archivo de Annie."""
 
     explorar_archivo(historial)
-    conversar_con_annie(historial)
+
+    if not conversar_con_annie(historial):
+        return
+
     mostrar_final(historial)
 
 
 def continuar_desde_conversacion(historial):
     """Continua la historia desde el encuentro final con Annie."""
 
-    conversar_con_annie(historial)
+    if not conversar_con_annie(historial):
+        return
+
     mostrar_final(historial)
+
